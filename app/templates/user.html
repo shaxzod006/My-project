@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Мой профиль</h1>
+  <p class="muted">Раздел пользователя: доступен всем вошедшим с любой из трёх ролей.</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.name, "name") }}
+    {{ form.submit(class="button") }}
+  </form>
+</section>
+{% endblock %}

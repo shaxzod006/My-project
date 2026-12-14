@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Управление пользователями</h1>
+  <p id="status" class="flash error" hidden></p>
+  <div class="table-wrap"><table>
+    <tr><th>ID</th><th>Пользователь</th><th>Роль</th><th>Статус</th><th>Действия</th></tr>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.name }}<br><span class="muted">{{ u.email }}</span></td>
+        {% if u.id == current_user.id %}
+          <td><span class="badge">{{ u.role.value }}</span></td>
+          <td>активен</td>
+          <td class="muted">это вы</td>
+        {% else %}
+          <td>
+            <select class="role-select" aria-label="Роль {{ u.email }}"
+                    data-url="{{ url_for('admin.set_role', user_id=u.id) }}">
+              {% for role in Role %}
+                <option value="{{ role.value }}" {% if role == u.role %}selected{% endif %}>{{ role.value }}</option>
+              {% endfor %}
+            </select>
+          </td>
+          <td>{{ "активен" if u.active else "заблокирован" }}</td>
+          <td class="actions">
+            <form method="post" action="{{ url_for('admin.toggle_active', user_id=u.id) }}">
+              {{ form.hidden_tag() }}
+              <button class="small">{{ "Заблокировать" if u.active else "Разблокировать" }}</button>
+            </form>
+            <button class="small danger delete-user" data-email="{{ u.email }}"
+                    data-url="{{ url_for('admin.delete_user', user_id=u.id) }}">Удалить</button>
+          </td>
+        {% endif %}
+      </tr>
+    {% endfor %}
+  </table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Раздел менеджера{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Раздел менеджера</h1>
+  <p class="muted">Клиенты (роль user), только просмотр. Доступ: manager и admin.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Имя</th><th>Email</th><th>Регистрация</th><th>Статус</th></tr>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.name }}</td><td>{{ u.email }}</td>
+        <td>{{ u.created_at.strftime("%d.%m.%Y") }}</td>
+        <td>{{ "активен" if u.active else "заблокирован" }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4">Пока никого нет.</td></tr>
+    {% endfor %}
+  </table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% macro field(f, autocomplete="off") %}
+  <label for="{{ f.id }}">{{ f.label.text }}</label>
+  {{ f(autocomplete=autocomplete) }}
+  {% for error in f.errors %}<small class="error-text">{{ error }}</small>{% endfor %}
+{% endmacro %}

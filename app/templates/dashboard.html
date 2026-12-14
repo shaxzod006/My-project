@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Здравствуйте, {{ current_user.name }}</h1>
+  <dl>
+    <dt>Email</dt><dd>{{ current_user.email }}</dd>
+    <dt>Роль</dt><dd><span class="badge">{{ current_user.role.value }}</span></dd>
+    <dt>Google</dt><dd>{{ "привязан" if current_user.google_sub else "не привязан" }}</dd>
+  </dl>
+  {% if not current_user.google_sub %}
+    <form method="post" action="{{ url_for('auth.google_link') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button secondary">Привязать Google</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

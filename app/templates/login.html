@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Вход</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.email, "email") }}
+    {{ field(form.password, "current-password") }}
+    {{ form.submit(class="button") }}
+  </form>
+  <div class="divider">или</div>
+  <a class="button secondary" href="{{ url_for('auth.google_login') }}">Войти через Google</a>
+  <p class="muted">Нет аккаунта? <a href="{{ url_for('auth.register') }}">Зарегистрируйтесь</a></p>
+</section>
+{% endblock %}
